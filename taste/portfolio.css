@@ -12,8 +12,9 @@
   --muted: light-dark(#515a68, #b6becc);
   --accent: light-dark(#214ac6, #a5bdff);
   --border: light-dark(#dce1e8, #363e4a);
-  --frame: light-dark(#ecf1f7, #272d37);
   --frame-border: light-dark(#cbd4e1, #414a5a);
+  --media-edge: light-dark(rgb(24 24 27 / .12), rgb(255 255 255 / .11));
+  --media-shadow: light-dark(rgb(24 24 27 / .32), rgb(0 0 0 / .45));
   --selection: light-dark(#dce8ff, #344976);
   --selection-ink: light-dark(#132659, #fff);
   --menu-shadow: light-dark(rgb(23 26 32 / .13), rgb(0 0 0 / .48));
@@ -229,17 +230,14 @@ html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
 .app-frame {
   min-width: 0;
   overflow: hidden;
-  padding: clamp(6px, .75vw, 11px);
-  border: 1px solid var(--frame-border);
-  border-radius: 17px;
-  background: var(--frame);
+  border-radius: 11px;
+  box-shadow: 0 0 0 1px var(--media-edge), 0 15px 34px -23px var(--media-shadow);
   transform-origin: center 70%;
 }
 .screen {
   position: relative;
   overflow: hidden;
   aspect-ratio: 1280 / 800;
-  border-radius: 9px;
   background: #15181e;
 }
 .project--ntfs .screen { aspect-ratio: 1600 / 1000; }
@@ -306,9 +304,10 @@ html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
   html { scroll-behavior: smooth; }
   .project-copy[data-awaiting-entrance]:not(:focus-within) > * { opacity: 0; }
   :root[data-featured-opening] #leakdex :is(.project-copy, .app-frame):not(:focus-within) { opacity: 0; }
-  :root, .site-header, .project, .app-frame, .project-copy p, .project-stat, .project-benchmark span, .resource, .language-trigger, .theme-toggle {
+  :root, .site-header, .project, .project-copy p, .project-stat, .project-benchmark span, .resource, .language-trigger, .theme-toggle {
     transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
   }
+  .app-frame { transition: box-shadow 220ms ease; }
   .site-header {
     transition: transform 220ms var(--ease-out), background-color 220ms ease, border-color 220ms ease;
   }
@@ -335,8 +334,7 @@ html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
   .project-layout { gap: 20px; }
   .project-copy :is(h1, h2) { font-size: clamp(2.4rem, 10.5vw, 3.1rem); }
   .project-copy p { margin-top: 13px; }
-  .app-frame { border-radius: 12px; }
-  .screen { border-radius: 6px; }
+  .app-frame { border-radius: 8px; }
   .project-layout {
     width: calc(100% - var(--gutter) - 30px);
     margin-inline: var(--gutter) 30px;
