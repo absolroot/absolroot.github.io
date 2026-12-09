@@ -226,15 +226,16 @@ function updateSectionPaging() {
 sectionPaging.addEventListener("change", updateSectionPaging);
 updateSectionPaging();
 
-const sectionAnimations = {
-  leakdex: [{ clipPath: ["inset(0 0 11% round 17px)", "inset(0 0 0% round 17px)"], opacity: [.84, 1] }, .52],
-  lufelnet: [{ transform: ["translateY(26px)", "translateY(0)"], opacity: [.78, 1] }, .52],
-  "ntfs-tracer": [{ transform: ["translateX(13px)", "translateX(0)"], opacity: [.82, 1] }, .38],
-  "mail-viewer": [{ transform: ["scale(.982)", "scale(1)"], opacity: [.8, 1] }, .36],
+const sectionEntrances = {
+  leakdex: { tilt: 14, lift: 15, scale: .966, duration: .64, stagger: .052 },
+  lufelnet: { tilt: 18, lift: 19, scale: .956, duration: .72, stagger: .065 },
+  "ntfs-tracer": { tilt: 10, lift: 12, scale: .978, duration: .57, stagger: .046 },
+  "mail-viewer": { tilt: 12, lift: 13, scale: .973, duration: .60, stagger: .05 },
 };
 const entranceEase = [.16, 1, .3, 1];
 const runningEntrances = new Map();
 const enteredSections = new WeakSet();
+const stackedProjects = matchMedia("(max-width: 850px)");
 
 function animateEntrance(node, frames, duration, delay = 0) {
   runningEntrances.get(node)?.complete();
@@ -245,19 +246,37 @@ function animateEntrance(node, frames, duration, delay = 0) {
   });
 }
 
+function animateProject(layout) {
+  const { tilt, lift, scale, duration, stagger } = sectionEntrances[layout.parentElement.id];
+  const motionScale = stackedProjects.matches ? .62 : 1;
+  const start = `perspective(1200px) translateY(${lift * motionScale}px) rotateX(${tilt * motionScale}deg) scale(${scale})`;
+  animateEntrance(layout.querySelector(".app-frame"), {
+    transform: [start, "perspective(1200px) translateY(0px) rotateX(0deg) scale(1)"],
+    opacity: [.85, 1],
+  }, duration, .045);
+
+  const copy = layout.querySelector(".project-copy");
+  const items = copy.querySelectorAll("h1, h2, [data-copy$='Description'], .project-stat, .project-benchmark, .resource");
+  for (const [index, item] of items.entries()) {
+    const offset = (index === 0 ? 13 : 7) * motionScale;
+    const placement = item.classList.contains("resource")
+      ? ["translateX(-5px)", "translateX(0)"]
+      : [`translateY(${offset}px)`, "translateY(0)"];
+    animateEntrance(item, { transform: placement, opacity: [.78, 1] },
+      index === 0 ? .42 : .34, stagger * index);
+  }
+}
+
+const entranceThreshold = .28;
 const entranceObserver = new IntersectionObserver((entries) => {
   for (const { isIntersecting, intersectionRatio, target } of entries) {
     if (!isIntersecting) enteredSections.delete(target);
-    if (intersectionRatio < .15 || enteredSections.has(target)) continue;
+    if (intersectionRatio < entranceThreshold || enteredSections.has(target)) continue;
     enteredSections.add(target);
     if (motionPreference.matches) continue;
-    const [frames, duration] = sectionAnimations[target.parentElement.id];
-    animateEntrance(target.querySelector(".project-copy"), {
-      transform: ["translateY(8px)", "translateY(0)"], opacity: [.86, 1],
-    }, .32);
-    animateEntrance(target.querySelector(".app-frame"), frames, duration, .035);
+    animateProject(target);
   }
-}, { threshold: [0, .15], rootMargin: "0px 0px -9% 0px" });
+}, { threshold: [0, entranceThreshold], rootMargin: "0px 0px -7% 0px" });
 
 for (const layout of document.querySelectorAll(".project-layout")) entranceObserver.observe(layout);
 motionPreference.addEventListener("change", () => {

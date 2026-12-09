@@ -56,7 +56,16 @@ a { color: inherit; text-decoration: none; }
 }
 .site-header:has(:focus-visible) { transition-duration: 0s; }
 .site-header-inner { min-height: calc(var(--header-height) - 1px); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.identity { font-size: 1.21rem; font-weight: 760; letter-spacing: -.035em; }
+.identity {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.21rem;
+  font-weight: 760;
+  letter-spacing: -.035em;
+}
+.identity img { display: block; border-radius: 6px; }
 .header-actions { display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); }
 .github-link { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; font-size: .9rem; font-weight: 620; }
 .github-link:hover { color: var(--accent); }
@@ -188,6 +197,7 @@ a { color: inherit; text-decoration: none; }
   text-wrap: balance;
 }
 html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
+.project-copy [data-copy="lufelnetDescription"] { display: block; }
 .project-stat {
   display: block;
   margin-top: 8px;
@@ -223,6 +233,7 @@ html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
   border: 1px solid var(--frame-border);
   border-radius: 17px;
   background: var(--frame);
+  transform-origin: center 70%;
 }
 .screen {
   position: relative;
@@ -336,4 +347,7 @@ html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
   .header-actions { gap: 6px; }
   .language-trigger { gap: 4px; padding-inline: 5px; }
   .language-globe, .github-link > svg { display: none; }
+  .site-header-inner { gap: 8px; }
+  .identity { gap: 6px; font-size: 1.06rem; }
+  .identity img { width: 19px; height: 19px; border-radius: 5px; }
 }
