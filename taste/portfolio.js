@@ -242,9 +242,9 @@ const stackedProjects = matchMedia("(max-width: 850px)");
 const featuredLayout = document.querySelector("#leakdex .project-layout");
 if (window.scrollY > siteHeader.offsetHeight) root.removeAttribute("data-featured-opening");
 
-function animateEntrance(node, frames, duration, delay = 0, ease = entranceEase) {
+function animateEntrance(node, frames, duration, delay = 0, transition = {}) {
   runningEntrances.get(node)?.complete();
-  const animation = animate(node, frames, { duration, ease, delay });
+  const animation = animate(node, frames, { duration, ease: entranceEase, delay, ...transition });
   runningEntrances.set(node, animation);
   void animation.then(() => {
     if (runningEntrances.get(node) === animation) runningEntrances.delete(node);
@@ -267,8 +267,11 @@ function animateProjectFrame(layout, direction, opening = false) {
       opacity: [0, 1],
       transform: [`translateY(${22 * motionScale}px)`, "translateY(0)"],
     } : { opacity: [.8, 1] };
-    animateEntrance(frame, frames, duration, delay, firstFrameEase);
-    animateEntrance(frame.querySelector("video"), { clipPath: [start, "inset(0 0 0 0)"] }, duration, delay, firstFrameEase);
+    const frameTransition = opening
+      ? { ease: firstFrameEase, opacity: { duration: .22, delay, ease: firstFrameEase } }
+      : { ease: firstFrameEase };
+    animateEntrance(frame, frames, duration, delay, frameTransition);
+    animateEntrance(frame.querySelector("video"), { clipPath: [start, "inset(0 0 0 0)"] }, duration, delay, { ease: firstFrameEase });
   } else {
     const start = `perspective(1200px) translateY(${lift * motionScale * direction}px) rotateX(${tilt * motionScale * direction}deg) scale(${scale})`;
     animateEntrance(frame, {
