@@ -239,6 +239,8 @@ const firstFrameEase = [.42, 0, .3, 1];
 const runningEntrances = new Map();
 const enteredSections = new WeakSet();
 const stackedProjects = matchMedia("(max-width: 850px)");
+const featuredLayout = document.querySelector("#leakdex .project-layout");
+if (window.scrollY > siteHeader.offsetHeight) root.removeAttribute("data-featured-opening");
 
 function animateEntrance(node, frames, duration, delay = 0, ease = entranceEase) {
   runningEntrances.get(node)?.complete();
@@ -253,15 +255,20 @@ function entranceDirection() {
   return Math.sign(Math.max(0, window.scrollY) - previousScrollY) || scrollDirection;
 }
 
-function animateProjectFrame(layout, direction) {
+function animateProjectFrame(layout, direction, opening = false) {
   const { tilt, lift, scale, reveal, duration } = sectionEntrances[layout.parentElement.id];
   const motionScale = stackedProjects.matches ? .62 : 1;
   const frame = layout.querySelector(".app-frame");
   if (reveal) {
-    const edge = reveal * motionScale;
+    const delay = opening ? .19 : .02;
+    const edge = (opening ? 26 : reveal) * motionScale;
     const start = direction > 0 ? `inset(0 0 ${edge}% 0)` : `inset(${edge}% 0 0 0)`;
-    animateEntrance(frame, { opacity: [.8, 1] }, duration, .02, firstFrameEase);
-    animateEntrance(frame.querySelector("video"), { clipPath: [start, "inset(0 0 0 0)"] }, duration, .02, firstFrameEase);
+    const frames = opening ? {
+      opacity: [0, 1],
+      transform: [`translateY(${22 * motionScale}px)`, "translateY(0)"],
+    } : { opacity: [.8, 1] };
+    animateEntrance(frame, frames, duration, delay, firstFrameEase);
+    animateEntrance(frame.querySelector("video"), { clipPath: [start, "inset(0 0 0 0)"] }, duration, delay, firstFrameEase);
   } else {
     const start = `perspective(1200px) translateY(${lift * motionScale * direction}px) rotateX(${tilt * motionScale * direction}deg) scale(${scale})`;
     animateEntrance(frame, {
@@ -277,6 +284,7 @@ const entranceObserver = new IntersectionObserver((entries) => {
   for (const { isIntersecting, intersectionRatio, target } of entries) {
     if (!isIntersecting) enteredSections.delete(target);
     if (intersectionRatio < entranceThreshold || enteredSections.has(target)) continue;
+    if (target === featuredLayout && root.hasAttribute("data-featured-opening")) continue;
     enteredSections.add(target);
     if (motionPreference.matches) continue;
     animateProjectFrame(target, direction);
@@ -305,6 +313,11 @@ const copyEntranceObserver = new IntersectionObserver((entries) => {
         }, index === 0 ? .58 : .48, .03 + .105 * index);
       }
     }
+    if (target.parentElement === featuredLayout && root.hasAttribute("data-featured-opening")) {
+      enteredSections.add(featuredLayout);
+      if (!motionPreference.matches) animateProjectFrame(featuredLayout, 1, true);
+      root.removeAttribute("data-featured-opening");
+    }
     target.removeAttribute("data-awaiting-entrance");
   }
 }, { threshold: [0, .1, .2, .34], rootMargin: "-28px 0px -28px" });
@@ -314,6 +327,7 @@ for (const copy of document.querySelectorAll(".project-copy")) {
   copyEntranceObserver.observe(copy);
   copy.addEventListener("focusin", () => {
     copy.removeAttribute("data-awaiting-entrance");
+    if (copy.parentElement === featuredLayout) root.removeAttribute("data-featured-opening");
     for (const item of copy.querySelectorAll(copyElements)) runningEntrances.get(item)?.complete();
   });
 }

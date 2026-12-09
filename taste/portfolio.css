@@ -305,6 +305,7 @@ html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .project-copy[data-awaiting-entrance]:not(:focus-within) > * { opacity: 0; }
+  :root[data-featured-opening] #leakdex :is(.project-copy, .app-frame):not(:focus-within) { opacity: 0; }
   :root, .site-header, .project, .app-frame, .project-copy p, .project-stat, .project-benchmark span, .resource, .language-trigger, .theme-toggle {
     transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
   }
