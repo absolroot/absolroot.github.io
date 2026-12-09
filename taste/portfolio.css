@@ -1,6 +1,6 @@
 @font-face {
   font-family: "AbsolRoot Sans";
-  src: url("media/wanted-sans-subset.woff2?v=3") format("woff2");
+  src: url("media/wanted-sans-subset.woff2?v=4") format("woff2");
   font-weight: 400 800;
   font-display: swap;
 }
@@ -178,15 +178,33 @@ a { color: inherit; text-decoration: none; }
   text-wrap: balance;
 }
 .project-copy p {
-  max-width: 29ch;
+  max-width: 22em;
   margin-block: 19px 0;
   font-size: clamp(1rem, 1.42vw, 1.18rem);
   color: var(--muted);
-  line-height: 1.65;
+  line-height: 1.6;
   word-break: keep-all;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
-html[lang="en"] .project-copy p { max-width: 38ch; word-break: normal; }
+html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
+.project-stat {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink);
+  font-weight: 660;
+}
+.project-benchmark {
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  gap: 2px;
+  margin-top: 11px;
+  line-height: 1.45;
+}
+.project-benchmark strong { font-size: .96rem; font-weight: 660; }
+.project-benchmark span { color: var(--muted); font-size: .8rem; }
+.project-benchmark:hover strong { text-decoration: underline; text-underline-offset: .2em; }
 .resource {
   display: inline-flex;
   align-items: center;
@@ -275,7 +293,7 @@ html[lang="en"] .project-copy p { max-width: 38ch; word-break: normal; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  :root, .site-header, .project, .app-frame, .project-copy p, .resource, .language-trigger, .theme-toggle {
+  :root, .site-header, .project, .app-frame, .project-copy p, .project-stat, .project-benchmark span, .resource, .language-trigger, .theme-toggle {
     transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
   }
   .site-header {
@@ -295,7 +313,6 @@ html[lang="en"] .project-copy p { max-width: 38ch; word-break: normal; }
 
 @media (max-width: 850px) {
   .project-layout { grid-template-columns: 1fr; gap: 24px; }
-  .project-copy p { max-width: 40ch; }
   .project { min-height: min(100svh, 780px); }
   .project:first-child { min-height: min(calc(100svh - var(--header-height)), 730px); }
 }

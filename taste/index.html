@@ -12,8 +12,8 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="portfolio.css?v=14">
-  <script src="portfolio.js?v=16" type="module"></script>
+  <link rel="stylesheet" href="portfolio.css?v=15">
+  <script src="portfolio.js?v=17" type="module"></script>
 </head>
 <body>
   <header class="site-header">
@@ -52,7 +52,7 @@
       <div class="wrap project-layout">
         <div class="project-copy">
           <h1 id="leakdex-title" lang="en">LeakDex</h1>
-          <p data-copy="leakdexDescription">보도와 공식 공지에 흩어진 개인정보 유출 사고를 검색 가능한 기록으로 정리합니다. 회사나 서비스 이름으로 검색해 사건 경위와 규모, 출처를 확인할 수 있습니다.</p>
+          <p data-copy="leakdexDescription">보도와 공식 공지를 바탕으로 개인정보 유출 사고를 기록합니다. 회사나 서비스 이름으로 관련 사건과 출처를 찾을 수 있습니다.</p>
           <a class="resource" href="https://leakdex.co.kr/"><span data-copy="leakdexLink">LeakDex 열기</span> <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="app-frame">
@@ -64,7 +64,8 @@
       <div class="wrap project-layout">
         <div class="project-copy">
           <h2 id="lufelnet-title" data-copy="lufelnetName">루페르넷</h2>
-          <p data-copy="lufelnetDescription">전 세계 플레이어가 캐릭터 육성과 전투 공략에 참고하는 페르소나5: 더 팬텀 X 팬사이트입니다. 월평균 150만 회 이상의 페이지뷰를 기록합니다.</p>
+          <p><span data-copy="lufelnetDescription">페르소나5: 더 팬텀 X 팬사이트입니다. 전 세계 플레이어가 캐릭터 육성과 전투 공략에 참고합니다.</span>
+            <strong class="project-stat" data-copy="lufelnetStat">월평균 페이지뷰 150만 회 이상</strong></p>
           <a id="lufelnet-link" class="resource" href="https://lufel.net/kr/"><span data-copy="lufelnetLink">루페르넷 열기</span> <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="app-frame">
@@ -76,7 +77,11 @@
       <div class="wrap project-layout">
         <div class="project-copy">
           <h2 id="ntfs-title" lang="en">NTFS Tracer</h2>
-          <p data-copy="ntfsDescription">파일이 언제 이동하고 이름이 어떻게 바뀌었는지 추적하는 Windows 포렌식 도구입니다. 변경 이력을 NTFS 저널과 트랜잭션 로그의 원본 기록까지 대조할 수 있습니다.</p>
+          <p data-copy="ntfsDescription">디스크 이미지에서 NTFS 로그를 바로 분석합니다. 파일명을 검색하면 변경 전후 이름과 이를 뒷받침하는 USN 기록을 함께 볼 수 있습니다.</p>
+          <a class="project-benchmark" href="https://github.com/absolroot/NTFS-Tracer#investigation-examples-and-tool-comparisons">
+            <strong data-copy="ntfsBenchmark">이전 파일명 첫 조회 2.24초</strong>
+            <span data-copy="ntfsComparison">NTFS Log Tracker 1.9 · 20.01초</span>
+          </a>
           <a class="resource" href="https://github.com/absolroot/NTFS-Tracer"><span data-copy="sourceLink">소스 보기</span> <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="app-frame">
@@ -88,7 +93,7 @@
       <div class="wrap project-layout">
         <div class="project-copy">
           <h2 id="mail-title" lang="en">Mail Viewer</h2>
-          <p data-copy="mailDescription">여러 메일함을 한 번에 검색하고, 본문·헤더·첨부파일을 한 화면에서 살피는 Windows 포렌식 도구입니다. 이상 징후를 발견하면 원본 바이트까지 확인할 수 있습니다.</p>
+          <p data-copy="mailDescription">디스크 이미지에서 메일을 추출하고, 회신 주소 불일치나 위장 첨부파일을 표시합니다. 해당 헤더나 바이트로 바로 이동해 근거를 확인할 수 있습니다.</p>
           <a class="resource" href="https://github.com/absolroot/Mail-Evidence"><span data-copy="sourceLink">소스 보기</span> <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="app-frame">
