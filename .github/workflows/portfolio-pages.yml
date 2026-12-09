@@ -1,0 +1,86 @@
+name: Refresh project updates and deploy Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 00:17, 03:17, 06:17, 09:17, 12:17, 15:17, 18:17, 21:17 in Asia/Seoul.
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.refresh.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Refresh public project metadata
+        id: refresh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/sync_project_updates.py --event "$GITHUB_EVENT_NAME" --report "$RUNNER_TEMP/project-refresh-report.json"
+
+      - name: Save refresh report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: project-refresh-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/project-refresh-report.json
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Save updated snapshot
+        if: steps.refresh.outputs.publish == 'true'
+        run: |
+          git add -- taste/project-updates.json
+          if git diff --cached --quiet -- taste/project-updates.json; then
+            echo "Snapshot already current."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh portfolio project status'
+          git push origin HEAD:main
+
+      - name: Stage public site
+        if: steps.refresh.outputs.publish == 'true'
+        run: |
+          mkdir "$RUNNER_TEMP/portfolio-site"
+          cp -R index.html ads.txt taste "$RUNNER_TEMP/portfolio-site/"
+
+      - name: Upload Pages artifact
+        if: steps.refresh.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/portfolio-site
+
+  deploy:
+    if: needs.prepare.outputs.publish == 'true'
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy portfolio
+        id: deployment
+        uses: actions/deploy-pages@v5

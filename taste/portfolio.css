@@ -227,6 +227,19 @@ html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
   font-weight: 680;
 }
 .resource:hover span { text-decoration: underline; text-underline-offset: .23em; }
+.project-updates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1em;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: .82rem;
+  overflow-wrap: anywhere;
+}
+.project-updates a { display: inline-block; padding-block: 3px; }
+.project-updates a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 .app-frame {
   min-width: 0;
   overflow: hidden;
@@ -304,7 +317,7 @@ html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
   html { scroll-behavior: smooth; }
   .project-copy[data-awaiting-entrance]:not(:focus-within) > * { opacity: 0; }
   :root[data-featured-opening] #leakdex :is(.project-copy, .app-frame):not(:focus-within) { opacity: 0; }
-  :root, .site-header, .project, .project-copy p, .project-stat, .project-benchmark span, .resource, .language-trigger, .theme-toggle {
+  :root, .site-header, .project, .project-copy p, .project-stat, .project-benchmark span, .resource, .project-updates, .language-trigger, .theme-toggle {
     transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
   }
   .app-frame { transition: box-shadow 220ms ease; }

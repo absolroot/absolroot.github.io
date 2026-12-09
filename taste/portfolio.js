@@ -5,6 +5,7 @@ const translations = {
     title: "AbsolRoot · 프로젝트", description: "AbsolRoot가 만든 LeakDex, 루페르넷, NTFS Tracer, Mail Viewer.",
     skip: "본문 바로가기", auto: "자동", languageLabel: "언어 선택", darkMode: "다크 모드",
     projectsNav: "프로젝트 바로가기",
+    latestRelease: "최신 릴리스", lastCodeUpdate: "코드 업데이트", lastDeployment: "공개 배포 확인",
     lufelnetName: "루페르넷", lufelnetDescription: "페르소나5: 더 팬텀 X 팬사이트입니다. 전 세계 플레이어가 캐릭터 육성과 전투 공략에 참고합니다.",
     lufelnetStat: "월평균 페이지뷰 150만 회 이상",
     lufelnetLink: "루페르넷 열기", lufelnetUrl: "https://lufel.net/kr/",
@@ -24,6 +25,7 @@ const translations = {
     title: "AbsolRoot · Projects", description: "LeakDex, Lufelnet, NTFS Tracer, and Mail Viewer by AbsolRoot.",
     skip: "Skip to content", auto: "Auto", languageLabel: "Choose language", darkMode: "Dark mode",
     projectsNav: "Jump to a project",
+    latestRelease: "Latest release", lastCodeUpdate: "Code updated", lastDeployment: "Deployment detected",
     lufelnetName: "Lufelnet", lufelnetDescription: "Persona 5: The Phantom X character builds and combat guides for fans worldwide.",
     lufelnetStat: "1.5M+ monthly page views",
     lufelnetLink: "Visit Lufelnet", lufelnetUrl: "https://lufel.net/en/",
@@ -49,6 +51,8 @@ const languageCurrent = languageTrigger.querySelector(".language-current");
 const storageKey = "absolroot.portfolio.language";
 const localizedText = document.querySelectorAll("[data-copy]");
 const localizedLabels = document.querySelectorAll("[data-label]");
+const projectUpdateLists = document.querySelectorAll("[data-project-updates]");
+let projectUpdates = {};
 const themeToggle = document.querySelector("#theme-toggle");
 const root = document.documentElement;
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
@@ -77,6 +81,33 @@ function savedLanguage() {
   }
 }
 
+function renderProjectUpdates(language) {
+  const labels = translations[language];
+  const formatDate = new Intl.DateTimeFormat(language === "ko" ? "ko-KR" : "en-US", {
+    dateStyle: "medium",
+    timeZone: "Asia/Seoul",
+  });
+  for (const list of projectUpdateLists) {
+    const update = projectUpdates[list.dataset.projectUpdates] ?? {};
+    const links = [
+      [update.release?.url, labels.latestRelease, update.release?.tag],
+      [update.commit?.url, labels.lastCodeUpdate, update.commit?.date],
+      [update.deployment?.url, labels.lastDeployment, update.deployment?.detectedAt],
+    ];
+    list.replaceChildren();
+    for (const [index, [url, label, value]] of links.entries()) {
+      if (!url || !value || !/^https:\/\/(github\.com\/absolroot\/|leakdex\.co\.kr\/$)/i.test(url)) continue;
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = url;
+      link.textContent = `${label} · ${index === 0 ? value : formatDate.format(new Date(value))}`;
+      item.append(link);
+      list.append(item);
+    }
+    list.hidden = list.childElementCount === 0;
+  }
+}
+
 function applyLanguage(preference) {
   const language = preference === "auto" ? browserLanguage() : preference;
   const copy = translations[language];
@@ -95,6 +126,7 @@ function applyLanguage(preference) {
   themeToggle.setAttribute("aria-label", copy.darkMode);
   themeToggle.title = copy.darkMode;
   leakdexSubtitles.mode = language === "en" ? "showing" : "disabled";
+  renderProjectUpdates(language);
 
   const [source, poster] = lufelnetMedia[language];
   if (lufelnetVideo.dataset.src !== source) {
@@ -387,6 +419,14 @@ document.addEventListener("visibilitychange", schedulePlayback);
 
 let preference = savedLanguage();
 applyLanguage(preference);
+fetch(new URL("./project-updates.json", import.meta.url), { cache: "no-cache" })
+  .then(response => response.ok ? response.json() : null)
+  .then(snapshot => {
+    if (snapshot?.schemaVersion !== 1 || !snapshot.projects) return;
+    projectUpdates = snapshot.projects;
+    renderProjectUpdates(root.lang);
+  })
+  .catch(() => {});
 languageControl.hidden = false;
 
 function openLanguageMenu(option = languageOptions.find(item => item.dataset.language === preference)) {
