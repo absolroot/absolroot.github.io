@@ -1,0 +1,44 @@
+{
+  "projects": {
+    "leakdex": {
+      "deployment": {
+        "detectedAt": "2026-12-09T07:02:10Z",
+        "fingerprint": "4b25d3c3a5f6d522428b26dff5f40f24ad9371483f8fc4ab7824fe4b1993a158",
+        "url": "https://leakdex.co.kr/"
+      }
+    },
+    "lufelnet": {
+      "commit": {
+        "date": "2026-12-05T06:19:42Z",
+        "id": "2ce625eae74499bbda57557f90e1d8f17f7feee1",
+        "url": "https://github.com/absolroot/lufelnet/commit/2ce625eae74499bbda57557f90e1d8f17f7feee1"
+      }
+    },
+    "mail-viewer": {
+      "commit": {
+        "date": "2026-12-09T04:10:48Z",
+        "id": "788831436ce9da1a1ef31a5557ce4cc1e02c4fdc",
+        "url": "https://github.com/absolroot/Mail-Evidence/commit/788831436ce9da1a1ef31a5557ce4cc1e02c4fdc"
+      },
+      "release": {
+        "date": "2026-12-01T10:13:33Z",
+        "tag": "v1.6.4",
+        "url": "https://github.com/absolroot/Mail-Evidence/releases/tag/v1.6.4"
+      }
+    },
+    "ntfs-tracer": {
+      "commit": {
+        "date": "2026-12-09T04:05:50Z",
+        "id": "cfab5a49daf5a7f0507a10a671d67673924a4df3",
+        "url": "https://github.com/absolroot/NTFS-Tracer/commit/cfab5a49daf5a7f0507a10a671d67673924a4df3"
+      },
+      "release": {
+        "date": "2026-12-01T10:04:44Z",
+        "tag": "v0.9.5",
+        "url": "https://github.com/absolroot/NTFS-Tracer/releases/tag/v0.9.5"
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-09T07:02:10Z"
+}
