@@ -134,6 +134,7 @@ const projectSections = [...document.querySelectorAll("main .project")];
 const projectLinks = [...document.querySelectorAll(".section-nav a")];
 let currentProject = 0;
 let previousScrollY = Math.max(0, window.scrollY);
+let scrollDirection = 1;
 let scrollDistance = 0;
 let scrollFrame;
 
@@ -152,7 +153,8 @@ function syncPageNavigation() {
   const delta = position - previousScrollY;
   previousScrollY = position;
   if (!delta) return;
-  scrollDistance = Math.sign(delta) === Math.sign(scrollDistance) ? scrollDistance + delta : delta;
+  scrollDirection = Math.sign(delta);
+  scrollDistance = scrollDirection === Math.sign(scrollDistance) ? scrollDistance + delta : delta;
   if (position <= siteHeader.offsetHeight || scrollDistance <= -14) {
     siteHeader.removeAttribute("data-hidden");
   } else if (scrollDistance >= 30) {
@@ -227,7 +229,7 @@ sectionPaging.addEventListener("change", updateSectionPaging);
 updateSectionPaging();
 
 const sectionEntrances = {
-  leakdex: { tilt: 14, lift: 15, scale: .966, duration: .64, stagger: .052 },
+  leakdex: { reveal: 18, duration: .56, stagger: .052 },
   lufelnet: { tilt: 18, lift: 19, scale: .956, duration: .72, stagger: .065 },
   "ntfs-tracer": { tilt: 10, lift: 12, scale: .978, duration: .57, stagger: .046 },
   "mail-viewer": { tilt: 12, lift: 13, scale: .973, duration: .60, stagger: .05 },
@@ -246,22 +248,27 @@ function animateEntrance(node, frames, duration, delay = 0) {
   });
 }
 
-function animateProject(layout) {
-  const { tilt, lift, scale, duration, stagger } = sectionEntrances[layout.parentElement.id];
+function animateProject(layout, direction) {
+  const { tilt, lift, scale, reveal, duration, stagger } = sectionEntrances[layout.parentElement.id];
   const motionScale = stackedProjects.matches ? .62 : 1;
-  const start = `perspective(1200px) translateY(${lift * motionScale}px) rotateX(${tilt * motionScale}deg) scale(${scale})`;
-  animateEntrance(layout.querySelector(".app-frame"), {
-    transform: [start, "perspective(1200px) translateY(0px) rotateX(0deg) scale(1)"],
-    opacity: [.85, 1],
-  }, duration, .045);
+  const frame = layout.querySelector(".app-frame");
+  if (reveal) {
+    const edge = reveal * motionScale;
+    const start = direction > 0 ? `inset(0 0 ${edge}% 0)` : `inset(${edge}% 0 0 0)`;
+    animateEntrance(frame.querySelector("video"), { clipPath: [start, "inset(0 0 0 0)"], opacity: [.75, 1] }, duration, .02);
+  } else {
+    const start = `perspective(1200px) translateY(${lift * motionScale * direction}px) rotateX(${tilt * motionScale * direction}deg) scale(${scale})`;
+    animateEntrance(frame, {
+      transform: [start, "perspective(1200px) translateY(0px) rotateX(0deg) scale(1)"],
+      opacity: [.85, 1],
+    }, duration, .045);
+  }
 
   const copy = layout.querySelector(".project-copy");
   const items = copy.querySelectorAll("h1, h2, [data-copy$='Description'], .project-stat, .project-benchmark, .resource");
   for (const [index, item] of items.entries()) {
-    const offset = (index === 0 ? 13 : 7) * motionScale;
-    const placement = item.classList.contains("resource")
-      ? ["translateX(-5px)", "translateX(0)"]
-      : [`translateY(${offset}px)`, "translateY(0)"];
+    const offset = (index === 0 ? 13 : 7) * motionScale * direction;
+    const placement = [`translateY(${offset}px)`, "translateY(0)"];
     animateEntrance(item, { transform: placement, opacity: [.78, 1] },
       index === 0 ? .42 : .34, stagger * index);
   }
@@ -269,12 +276,14 @@ function animateProject(layout) {
 
 const entranceThreshold = .28;
 const entranceObserver = new IntersectionObserver((entries) => {
+  const currentScrollY = Math.max(0, window.scrollY);
+  const direction = Math.sign(currentScrollY - previousScrollY) || scrollDirection;
   for (const { isIntersecting, intersectionRatio, target } of entries) {
     if (!isIntersecting) enteredSections.delete(target);
     if (intersectionRatio < entranceThreshold || enteredSections.has(target)) continue;
     enteredSections.add(target);
     if (motionPreference.matches) continue;
-    animateProject(target);
+    animateProject(target, direction);
   }
 }, { threshold: [0, entranceThreshold], rootMargin: "0px 0px -7% 0px" });
 
