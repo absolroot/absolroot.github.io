@@ -229,19 +229,20 @@ sectionPaging.addEventListener("change", updateSectionPaging);
 updateSectionPaging();
 
 const sectionEntrances = {
-  leakdex: { reveal: 18, duration: .56 },
+  leakdex: { reveal: 18, duration: .64 },
   lufelnet: { tilt: 18, lift: 19, scale: .956, duration: .72 },
   "ntfs-tracer": { tilt: 10, lift: 12, scale: .978, duration: .57 },
   "mail-viewer": { tilt: 12, lift: 13, scale: .973, duration: .60 },
 };
 const entranceEase = [.16, 1, .3, 1];
+const firstFrameEase = [.42, 0, .3, 1];
 const runningEntrances = new Map();
 const enteredSections = new WeakSet();
 const stackedProjects = matchMedia("(max-width: 850px)");
 
-function animateEntrance(node, frames, duration, delay = 0) {
+function animateEntrance(node, frames, duration, delay = 0, ease = entranceEase) {
   runningEntrances.get(node)?.complete();
-  const animation = animate(node, frames, { duration, ease: entranceEase, delay });
+  const animation = animate(node, frames, { duration, ease, delay });
   runningEntrances.set(node, animation);
   void animation.then(() => {
     if (runningEntrances.get(node) === animation) runningEntrances.delete(node);
@@ -259,7 +260,8 @@ function animateProjectFrame(layout, direction) {
   if (reveal) {
     const edge = reveal * motionScale;
     const start = direction > 0 ? `inset(0 0 ${edge}% 0)` : `inset(${edge}% 0 0 0)`;
-    animateEntrance(frame.querySelector("video"), { clipPath: [start, "inset(0 0 0 0)"], opacity: [.75, 1] }, duration, .02);
+    animateEntrance(frame, { opacity: [.8, 1] }, duration, .02, firstFrameEase);
+    animateEntrance(frame.querySelector("video"), { clipPath: [start, "inset(0 0 0 0)"] }, duration, .02, firstFrameEase);
   } else {
     const start = `perspective(1200px) translateY(${lift * motionScale * direction}px) rotateX(${tilt * motionScale * direction}deg) scale(${scale})`;
     animateEntrance(frame, {
