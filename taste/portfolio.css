@@ -230,7 +230,7 @@ html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
 .app-frame {
   min-width: 0;
   overflow: hidden;
-  border-radius: 11px;
+  border-radius: 6px;
   box-shadow: 0 0 0 1px var(--media-edge), 0 15px 34px -23px var(--media-shadow);
   transform-origin: center 70%;
 }
@@ -334,7 +334,7 @@ html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
   .project-layout { gap: 20px; }
   .project-copy :is(h1, h2) { font-size: clamp(2.4rem, 10.5vw, 3.1rem); }
   .project-copy p { margin-top: 13px; }
-  .app-frame { border-radius: 8px; }
+  .app-frame { border-radius: 4px; }
   .project-layout {
     width: calc(100% - var(--gutter) - 30px);
     margin-inline: var(--gutter) 30px;
