@@ -2,23 +2,23 @@
   "projects": {
     "leakdex": {
       "deployment": {
-        "detectedAt": "2026-12-10T00:05:46Z",
-        "fingerprint": "00ef0f484ffc4136549b499339568cd6f8a864ab5b249f1328057b699d4ed100",
+        "detectedAt": "2026-12-10T14:28:19Z",
+        "fingerprint": "ea6fe6e5f40aa02a324d1874c1d78f73db20a52c8976c2835e8b91cf96d67b83",
         "url": "https://leakdex.co.kr/"
       }
     },
     "lufelnet": {
       "commit": {
-        "date": "2026-12-05T06:19:42Z",
-        "id": "2ce625eae74499bbda57557f90e1d8f17f7feee1",
-        "url": "https://github.com/absolroot/lufelnet/commit/2ce625eae74499bbda57557f90e1d8f17f7feee1"
+        "date": "2026-12-10T13:53:20Z",
+        "id": "4f05d46ec95d17c285e314ae5b2964f14fe568c6",
+        "url": "https://github.com/absolroot/lufelnet/commit/4f05d46ec95d17c285e314ae5b2964f14fe568c6"
       }
     },
     "mail-viewer": {
       "commit": {
-        "date": "2026-12-09T04:10:48Z",
-        "id": "788831436ce9da1a1ef31a5557ce4cc1e02c4fdc",
-        "url": "https://github.com/absolroot/Mail-Evidence/commit/788831436ce9da1a1ef31a5557ce4cc1e02c4fdc"
+        "date": "2026-12-10T05:04:50Z",
+        "id": "fa790fc125035b5252963222425b78bedc0a6ec9",
+        "url": "https://github.com/absolroot/Mail-Evidence/commit/fa790fc125035b5252963222425b78bedc0a6ec9"
       },
       "release": {
         "date": "2026-12-01T10:13:33Z",
@@ -28,9 +28,9 @@
     },
     "ntfs-tracer": {
       "commit": {
-        "date": "2026-12-09T04:05:50Z",
-        "id": "cfab5a49daf5a7f0507a10a671d67673924a4df3",
-        "url": "https://github.com/absolroot/NTFS-Tracer/commit/cfab5a49daf5a7f0507a10a671d67673924a4df3"
+        "date": "2026-12-10T04:58:34Z",
+        "id": "438b5bcaa225a4b7835d97e716a26e5e3b7ce31c",
+        "url": "https://github.com/absolroot/NTFS-Tracer/commit/438b5bcaa225a4b7835d97e716a26e5e3b7ce31c"
       },
       "release": {
         "date": "2026-12-01T10:04:44Z",
@@ -40,5 +40,5 @@
     }
   },
   "schemaVersion": 1,
-  "verifiedAt": "2026-12-10T00:05:46Z"
+  "verifiedAt": "2026-12-10T14:28:19Z"
 }
