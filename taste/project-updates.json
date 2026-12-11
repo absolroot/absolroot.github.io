@@ -2,16 +2,16 @@
   "projects": {
     "leakdex": {
       "deployment": {
-        "detectedAt": "2026-12-10T14:28:19Z",
-        "fingerprint": "ea6fe6e5f40aa02a324d1874c1d78f73db20a52c8976c2835e8b91cf96d67b83",
+        "detectedAt": "2026-12-11T07:37:39Z",
+        "fingerprint": "640813f982d0c9f27262de1892164e5c75dcaa24bd0e04b4907662c5fb9c15a3",
         "url": "https://leakdex.co.kr/"
       }
     },
     "lufelnet": {
       "commit": {
-        "date": "2026-12-10T13:53:20Z",
-        "id": "4f05d46ec95d17c285e314ae5b2964f14fe568c6",
-        "url": "https://github.com/absolroot/lufelnet/commit/4f05d46ec95d17c285e314ae5b2964f14fe568c6"
+        "date": "2026-12-11T05:58:08Z",
+        "id": "1c3cdf4126e2b2c79c07fb221aa3ddd1d8e45363",
+        "url": "https://github.com/absolroot/lufelnet/commit/1c3cdf4126e2b2c79c07fb221aa3ddd1d8e45363"
       }
     },
     "mail-viewer": {
@@ -40,5 +40,5 @@
     }
   },
   "schemaVersion": 1,
-  "verifiedAt": "2026-12-10T14:28:19Z"
+  "verifiedAt": "2026-12-11T07:37:39Z"
 }
