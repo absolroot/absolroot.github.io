@@ -2,8 +2,8 @@
   "projects": {
     "leakdex": {
       "deployment": {
-        "detectedAt": "2026-12-13T13:11:56Z",
-        "fingerprint": "9843fbae9118ff23a892750dca22bcab48de02406ae97ba448b16d5f4fcbd031",
+        "detectedAt": "2026-12-13T13:28:36Z",
+        "fingerprint": "a91f6ed2e1fe4a8624f19732391f31daebdc55ce9dd7087364dc95420a2ea912",
         "url": "https://leakdex.co.kr/"
       }
     },
@@ -16,9 +16,9 @@
     },
     "mail-viewer": {
       "commit": {
-        "date": "2026-12-13T13:04:06Z",
-        "id": "339aa59b37637a5a1408d252bc68715984be9a05",
-        "url": "https://github.com/absolroot/Mail-Evidence/commit/339aa59b37637a5a1408d252bc68715984be9a05"
+        "date": "2026-12-13T13:28:19Z",
+        "id": "8f7e249b9abb36cfebd0e8316c123abed3d315f4",
+        "url": "https://github.com/absolroot/Mail-Evidence/commit/8f7e249b9abb36cfebd0e8316c123abed3d315f4"
       },
       "release": {
         "date": "2026-12-13T13:06:38Z",
@@ -28,9 +28,9 @@
     },
     "ntfs-tracer": {
       "commit": {
-        "date": "2026-12-13T12:58:00Z",
-        "id": "b37c4c27abbc52f7ad8b8be51fc1f3c92ffb6119",
-        "url": "https://github.com/absolroot/NTFS-Tracer/commit/b37c4c27abbc52f7ad8b8be51fc1f3c92ffb6119"
+        "date": "2026-12-13T13:28:17Z",
+        "id": "17c3177cefa3f7bb7e172dfb40a21d3af9245a50",
+        "url": "https://github.com/absolroot/NTFS-Tracer/commit/17c3177cefa3f7bb7e172dfb40a21d3af9245a50"
       },
       "release": {
         "date": "2026-12-13T13:02:33Z",
@@ -40,5 +40,5 @@
     }
   },
   "schemaVersion": 1,
-  "verifiedAt": "2026-12-13T13:11:56Z"
+  "verifiedAt": "2026-12-13T13:28:36Z"
 }
