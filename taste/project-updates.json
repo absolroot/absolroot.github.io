@@ -2,8 +2,8 @@
   "projects": {
     "leakdex": {
       "deployment": {
-        "detectedAt": "2026-12-13T07:34:05Z",
-        "fingerprint": "8b8d46521650f2eb7ab72f90561c02e026ab443aedb753e867e145e523778a77",
+        "detectedAt": "2026-12-13T13:11:56Z",
+        "fingerprint": "9843fbae9118ff23a892750dca22bcab48de02406ae97ba448b16d5f4fcbd031",
         "url": "https://leakdex.co.kr/"
       }
     },
@@ -16,29 +16,29 @@
     },
     "mail-viewer": {
       "commit": {
-        "date": "2026-12-10T05:04:50Z",
-        "id": "fa790fc125035b5252963222425b78bedc0a6ec9",
-        "url": "https://github.com/absolroot/Mail-Evidence/commit/fa790fc125035b5252963222425b78bedc0a6ec9"
+        "date": "2026-12-13T13:04:06Z",
+        "id": "339aa59b37637a5a1408d252bc68715984be9a05",
+        "url": "https://github.com/absolroot/Mail-Evidence/commit/339aa59b37637a5a1408d252bc68715984be9a05"
       },
       "release": {
-        "date": "2026-12-01T10:13:33Z",
-        "tag": "v1.6.4",
-        "url": "https://github.com/absolroot/Mail-Evidence/releases/tag/v1.6.4"
+        "date": "2026-12-13T13:06:38Z",
+        "tag": "v1.7.0",
+        "url": "https://github.com/absolroot/Mail-Evidence/releases/tag/v1.7.0"
       }
     },
     "ntfs-tracer": {
       "commit": {
-        "date": "2026-12-10T04:58:34Z",
-        "id": "438b5bcaa225a4b7835d97e716a26e5e3b7ce31c",
-        "url": "https://github.com/absolroot/NTFS-Tracer/commit/438b5bcaa225a4b7835d97e716a26e5e3b7ce31c"
+        "date": "2026-12-13T12:58:00Z",
+        "id": "b37c4c27abbc52f7ad8b8be51fc1f3c92ffb6119",
+        "url": "https://github.com/absolroot/NTFS-Tracer/commit/b37c4c27abbc52f7ad8b8be51fc1f3c92ffb6119"
       },
       "release": {
-        "date": "2026-12-01T10:04:44Z",
-        "tag": "v0.9.5",
-        "url": "https://github.com/absolroot/NTFS-Tracer/releases/tag/v0.9.5"
+        "date": "2026-12-13T13:02:33Z",
+        "tag": "v0.10.0",
+        "url": "https://github.com/absolroot/NTFS-Tracer/releases/tag/v0.10.0"
       }
     }
   },
   "schemaVersion": 1,
-  "verifiedAt": "2026-12-13T07:34:05Z"
+  "verifiedAt": "2026-12-13T13:11:56Z"
 }
