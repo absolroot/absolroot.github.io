@@ -2,7 +2,7 @@ import { animate } from "./assets/vendor/motion-mini.js";
 
 const translations = {
   ko: {
-    title: "AbsolRoot · 프로젝트", description: "AbsolRoot가 만든 LeakDex, 루페르넷, NTFS Tracer, Mail Viewer.",
+    title: "AbsolRoot · 프로젝트", description: "AbsolRoot가 만든 LeakDex, 루페르넷, NTFS Tracer, Mail Evidence.",
     skip: "본문 바로가기", auto: "자동", languageLabel: "언어 선택", darkMode: "다크 모드",
     projectsNav: "프로젝트 바로가기",
     latestRelease: "최신 릴리스", lastCodeUpdate: "코드 업데이트", lastDeployment: "공개 배포 확인",
@@ -19,10 +19,10 @@ const translations = {
     mailDescription: "디스크 이미지에서 메일을 추출하고, 회신 주소 불일치나 위장 첨부파일을 표시합니다. 해당 헤더나 바이트로 바로 이동해 근거를 확인할 수 있습니다.",
     lufelnetVideo: "루페르넷 홈에서 괴도 목록과 아란·서리꽃 상세를 여는 화면",
     ntfsVideo: "NTFS Tracer에서 검색 결과로 파일 이력을 확인하는 화면",
-    mailVideo: "Mail Viewer에서 메일과 첨부파일을 확인하는 화면",
+    mailVideo: "Mail Evidence에서 메일과 첨부파일을 확인하는 화면",
   },
   en: {
-    title: "AbsolRoot · Projects", description: "LeakDex, Lufelnet, NTFS Tracer, and Mail Viewer by AbsolRoot.",
+    title: "AbsolRoot · Projects", description: "LeakDex, Lufelnet, NTFS Tracer, and Mail Evidence by AbsolRoot.",
     skip: "Skip to content", auto: "Auto", languageLabel: "Choose language", darkMode: "Dark mode",
     projectsNav: "Jump to a project",
     latestRelease: "Latest release", lastCodeUpdate: "Code updated", lastDeployment: "Deployment detected",
@@ -39,7 +39,7 @@ const translations = {
     mailDescription: "Extract mail from disk images. Flag disguised attachments or mismatched reply addresses, then inspect the supporting headers or bytes.",
     lufelnetVideo: "The English Lufelnet home page, character list, and Aran Hirano · Lumina’s guide",
     ntfsVideo: "Searching for a file and inspecting its history in NTFS Tracer",
-    mailVideo: "Reading a message and inspecting its attachments in Mail Viewer",
+    mailVideo: "Reading a message and inspecting its attachments in Mail Evidence",
   },
 };
 

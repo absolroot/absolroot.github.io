@@ -17,3 +17,13 @@ To refresh a local copy without deploying, run:
 ```sh
 python scripts/sync_project_updates.py --report ../portfolio-refresh-report.json
 ```
+
+## Update the Windows app recordings
+
+Use the two product checkouts containing the approved README recordings. With Python 3.11+, FFmpeg and FFprobe on your path, run the following from the portfolio checkout.
+
+```sh
+python scripts/refresh_recordings.py --ntfs ../NTFS-Tracer --mail ../Mail-Evidence
+```
+
+The script verifies both walkthrough GIFs and their PNG posters against each repository's `docs/media/features/overviews.json`. It preserves the recorded timing, encodes H.264 MP4 and lossless WebP files for the site, and updates the media URLs in `taste/index.html`. Check the videos and reduced-motion posters at `/taste/#ntfs-tracer` and `/taste/#mail-viewer` before pushing.

@@ -253,8 +253,7 @@ html[lang="en"] .project-copy p { max-width: 39ch; word-break: normal; }
   aspect-ratio: 1280 / 800;
   background: #15181e;
 }
-.project--ntfs .screen { aspect-ratio: 1600 / 1000; }
-.project--mail .screen { aspect-ratio: 1600 / 996; }
+.project--ntfs .screen, .project--mail .screen { aspect-ratio: 1280 / 784; }
 .screen video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 
 .section-nav {
