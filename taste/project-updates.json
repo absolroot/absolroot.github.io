@@ -2,8 +2,8 @@
   "projects": {
     "leakdex": {
       "deployment": {
-        "detectedAt": "2026-12-13T14:53:49Z",
-        "fingerprint": "8d00084f570b92ffd056e2c3f5008ca088a668471c3b29871be2495e19255ebe",
+        "detectedAt": "2026-12-14T00:54:48Z",
+        "fingerprint": "f1266fabbb8ec7cc128a27cfae6085f47b43d284e549967e54f4a2dacc75a831",
         "url": "https://leakdex.co.kr/"
       }
     },
@@ -28,9 +28,9 @@
     },
     "ntfs-tracer": {
       "commit": {
-        "date": "2026-12-13T14:53:24Z",
-        "id": "a6bb96f4968bfc9fd496637c32d8aa9cfb41dd5c",
-        "url": "https://github.com/absolroot/NTFS-Tracer/commit/a6bb96f4968bfc9fd496637c32d8aa9cfb41dd5c"
+        "date": "2026-12-13T15:09:09Z",
+        "id": "717e5088b1ce92c5a72f14a4c323689401109d6f",
+        "url": "https://github.com/absolroot/NTFS-Tracer/commit/717e5088b1ce92c5a72f14a4c323689401109d6f"
       },
       "release": {
         "date": "2026-12-13T14:50:54Z",
@@ -40,5 +40,5 @@
     }
   },
   "schemaVersion": 1,
-  "verifiedAt": "2026-12-13T14:53:49Z"
+  "verifiedAt": "2026-12-14T00:54:48Z"
 }
