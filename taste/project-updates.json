@@ -2,8 +2,8 @@
   "projects": {
     "leakdex": {
       "deployment": {
-        "detectedAt": "2026-12-18T05:22:10Z",
-        "fingerprint": "338495d517bf2c738af41e5301412ff5e6f795f30b8191a1c9fd0e35293c6f49",
+        "detectedAt": "2026-12-18T12:44:34Z",
+        "fingerprint": "df3db7e292643f2e98c9fb7869c8577f2b6b1b93e53dcb93a3a5850b7e39f59a",
         "url": "https://leakdex.co.kr/"
       }
     },
@@ -40,5 +40,5 @@
     }
   },
   "schemaVersion": 1,
-  "verifiedAt": "2026-12-18T05:22:10Z"
+  "verifiedAt": "2026-12-18T12:44:34Z"
 }
